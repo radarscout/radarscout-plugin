@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="#comece-em-1-minuto"><img alt="Claude" src="https://img.shields.io/badge/Claude-pronto-9A47EA?style=flat-square&logo=claude&logoColor=white"></a>
-  <a href="#comece-em-1-minuto"><img alt="ChatGPT" src="https://img.shields.io/badge/ChatGPT-pronto-9A47EA?style=flat-square&logo=openai&logoColor=white"></a>
+  <a href="https://chatgpt.com/plugins/plugin_asdk_app_6abd2a9df4c08191b1aabbc66c943dae"><img alt="ChatGPT" src="https://img.shields.io/badge/ChatGPT-pronto-9A47EA?style=flat-square&logo=openai&logoColor=white"></a>
   <a href="#comece-em-1-minuto"><img alt="Cursor, Windsurf, VS Code, Codex" src="https://img.shields.io/badge/Cursor%20·%20Windsurf%20·%20VS%20Code%20·%20Codex-pronto-0F172A?style=flat-square"></a>
   <img alt="58 comandos" src="https://img.shields.io/badge/comandos-58-0F172A?style=flat-square">
   <img alt="15 skills" src="https://img.shields.io/badge/skills-15-0F172A?style=flat-square">
@@ -106,6 +106,12 @@ O Radar Scout **lê** o seu estoque e nunca escreve quantidade — isso continua
 ## Comece em 1 minuto
 
 Você precisa de uma conta no [Radar Scout](https://radarscout.com.br) com a Amazon ou o Mercado Livre conectado. **Teste grátis por 14 dias.**
+
+<details open>
+<summary><b>ChatGPT</b></summary>
+
+O Radar Scout está na [loja oficial de plugins do ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abd2a9df4c08191b1aabbc66c943dae): abra, clique em instalar e entre com a sua conta Radar Scout. Sem modo desenvolvedor e sem colar endereço.
+</details>
 
 <details open>
 <summary><b>Claude (claude.ai e Claude Desktop)</b></summary>
