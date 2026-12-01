@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="#comece-em-1-minuto"><img alt="Claude" src="https://img.shields.io/badge/Claude-pronto-9A47EA?style=flat-square&logo=claude&logoColor=white"></a>
-  <a href="#comece-em-1-minuto"><img alt="ChatGPT" src="https://img.shields.io/badge/ChatGPT-pronto-9A47EA?style=flat-square&logo=openai&logoColor=white"></a>
+  <a href="https://chatgpt.com/plugins/plugin_asdk_app_6abd2a9df4c08191b1aabbc66c943dae"><img alt="ChatGPT" src="https://img.shields.io/badge/ChatGPT-pronto-9A47EA?style=flat-square&logo=openai&logoColor=white"></a>
   <a href="#comece-em-1-minuto"><img alt="Cursor, Windsurf, VS Code, Codex" src="https://img.shields.io/badge/Cursor%20·%20Windsurf%20·%20VS%20Code%20·%20Codex-pronto-0F172A?style=flat-square"></a>
   <img alt="58 comandos" src="https://img.shields.io/badge/comandos-58-0F172A?style=flat-square">
   <img alt="15 skills" src="https://img.shields.io/badge/skills-15-0F172A?style=flat-square">
@@ -18,7 +18,7 @@
   <a href="#você-confirma-ele-executa">Segurança</a> ·
   <a href="#as-15-skills">Skills</a> ·
   <a href="#os-58-comandos">Comandos</a> ·
-  <a href="https://docs.radarscout.com.br/docs/ai-assistant">Documentação</a>
+  <a href="https://docs.radarscout.com.br/docs/ai-assistant?utm_source=github&utm_medium=referral&utm_campaign=radarscout_plugin&utm_content=nav_docs">Documentação</a>
 </p>
 
 ---
@@ -105,7 +105,13 @@ O Radar Scout **lê** o seu estoque e nunca escreve quantidade — isso continua
 
 ## Comece em 1 minuto
 
-Você precisa de uma conta no [Radar Scout](https://radarscout.com.br) com a Amazon ou o Mercado Livre conectado. **Teste grátis por 14 dias.**
+Você precisa de uma conta no [Radar Scout](https://www.radarscout.com.br/?utm_source=github&utm_medium=referral&utm_campaign=radarscout_plugin&utm_content=install_account) com a Amazon ou o Mercado Livre conectado. **[Teste grátis por 14 dias →](https://www.radarscout.com.br/?utm_source=github&utm_medium=referral&utm_campaign=radarscout_plugin&utm_content=install_trial)**
+
+<details open>
+<summary><b>ChatGPT</b></summary>
+
+O Radar Scout está na [loja oficial de plugins do ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abd2a9df4c08191b1aabbc66c943dae): abra, clique em instalar e entre com a sua conta Radar Scout. Sem modo desenvolvedor e sem colar endereço.
+</details>
 
 <details open>
 <summary><b>Claude (claude.ai e Claude Desktop)</b></summary>
@@ -197,7 +203,7 @@ As skills ensinam o agente a usar os comandos como um analista faria: em que ord
 
 ## Os 58 comandos
 
-Você não precisa decorar nada: pergunte em português e o agente escolhe. A descrição completa, com exemplos, está em [docs.radarscout.com.br/docs/ai-assistant/tools](https://docs.radarscout.com.br/docs/ai-assistant/tools).
+Você não precisa decorar nada: pergunte em português e o agente escolhe. A descrição completa, com exemplos, está em [docs.radarscout.com.br/docs/ai-assistant/tools](https://docs.radarscout.com.br/docs/ai-assistant/tools?utm_source=github&utm_medium=referral&utm_campaign=radarscout_plugin&utm_content=commands_docs).
 
 <details>
 <summary><b>Leitura (32)</b></summary>
@@ -248,8 +254,8 @@ Você não precisa decorar nada: pergunte em português e o agente escolhe. A de
 ---
 
 <p align="center">
-  <a href="https://radarscout.com.br">radarscout.com.br</a> ·
-  <a href="https://docs.radarscout.com.br">Documentação</a> ·
+  <a href="https://www.radarscout.com.br/?utm_source=github&utm_medium=referral&utm_campaign=radarscout_plugin&utm_content=footer_site">radarscout.com.br</a> ·
+  <a href="https://docs.radarscout.com.br/?utm_source=github&utm_medium=referral&utm_campaign=radarscout_plugin&utm_content=footer_docs">Documentação</a> ·
   <a href="mailto:suporte@radarscout.com.br">suporte@radarscout.com.br</a> ·
   Licença <a href="./LICENSE">MIT</a>
 </p>
