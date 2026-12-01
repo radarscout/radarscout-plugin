@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "radarscout",
-  "description": "Catálogo oficial do Radar Scout — converse com seus dados de vendas, lucro, repricer e Amazon Ads da Amazon.",
+  "description": "Catálogo oficial do Radar Scout — converse com sua operação na Amazon e no Mercado Livre: vendas, lucro, estoque, preço e Amazon Ads.",
   "owner": {
     "name": "Radar Scout",
     "email": "suporte@radarscout.com.br"
@@ -10,7 +10,7 @@
     {
       "name": "radarscout",
       "source": ".",
-      "description": "Skills + MCP para analisar vendas, pedidos, lucro (MC1–MC3), repasses, repricer, ofertas e Amazon Ads do Radar Scout — e gerenciar campanhas de anúncios com confirmação.",
+      "description": "Skills + conector para analisar e operar vendas, pedidos, lucro (MC1–MC3), estoque, repasses, Repricer, anúncios e Amazon Ads do Radar Scout — com prévia e confirmação antes de qualquer mudança.",
       "category": "analytics",
       "tags": [
         "amazon",
@@ -21,7 +21,10 @@
         "repricer",
         "repasses",
         "ads",
-        "estoque"
+        "estoque",
+        "mercadolivre",
+        "cadastro",
+        "anuncios"
       ]
     }
   ]
