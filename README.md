@@ -18,7 +18,7 @@
   <a href="#você-confirma-ele-executa">Segurança</a> ·
   <a href="#as-15-skills">Skills</a> ·
   <a href="#os-58-comandos">Comandos</a> ·
-  <a href="https://docs.radarscout.com.br/docs/ai-assistant">Documentação</a>
+  <a href="https://docs.radarscout.com.br/docs/ai-assistant?utm_source=github&utm_medium=referral&utm_campaign=radarscout_plugin&utm_content=nav_docs">Documentação</a>
 </p>
 
 ---
@@ -105,7 +105,7 @@ O Radar Scout **lê** o seu estoque e nunca escreve quantidade — isso continua
 
 ## Comece em 1 minuto
 
-Você precisa de uma conta no [Radar Scout](https://radarscout.com.br) com a Amazon ou o Mercado Livre conectado. **Teste grátis por 14 dias.**
+Você precisa de uma conta no [Radar Scout](https://www.radarscout.com.br/?utm_source=github&utm_medium=referral&utm_campaign=radarscout_plugin&utm_content=install_account) com a Amazon ou o Mercado Livre conectado. **[Teste grátis por 14 dias →](https://www.radarscout.com.br/?utm_source=github&utm_medium=referral&utm_campaign=radarscout_plugin&utm_content=install_trial)**
 
 <details open>
 <summary><b>ChatGPT</b></summary>
@@ -203,7 +203,7 @@ As skills ensinam o agente a usar os comandos como um analista faria: em que ord
 
 ## Os 58 comandos
 
-Você não precisa decorar nada: pergunte em português e o agente escolhe. A descrição completa, com exemplos, está em [docs.radarscout.com.br/docs/ai-assistant/tools](https://docs.radarscout.com.br/docs/ai-assistant/tools).
+Você não precisa decorar nada: pergunte em português e o agente escolhe. A descrição completa, com exemplos, está em [docs.radarscout.com.br/docs/ai-assistant/tools](https://docs.radarscout.com.br/docs/ai-assistant/tools?utm_source=github&utm_medium=referral&utm_campaign=radarscout_plugin&utm_content=commands_docs).
 
 <details>
 <summary><b>Leitura (32)</b></summary>
@@ -254,8 +254,8 @@ Você não precisa decorar nada: pergunte em português e o agente escolhe. A de
 ---
 
 <p align="center">
-  <a href="https://radarscout.com.br">radarscout.com.br</a> ·
-  <a href="https://docs.radarscout.com.br">Documentação</a> ·
+  <a href="https://www.radarscout.com.br/?utm_source=github&utm_medium=referral&utm_campaign=radarscout_plugin&utm_content=footer_site">radarscout.com.br</a> ·
+  <a href="https://docs.radarscout.com.br/?utm_source=github&utm_medium=referral&utm_campaign=radarscout_plugin&utm_content=footer_docs">Documentação</a> ·
   <a href="mailto:suporte@radarscout.com.br">suporte@radarscout.com.br</a> ·
   Licença <a href="./LICENSE">MIT</a>
 </p>
