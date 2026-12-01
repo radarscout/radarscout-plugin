@@ -4,13 +4,14 @@
 
 ## O que é o Radar Scout
 
-Radar Scout é uma ferramenta para vendedores Amazon acompanharem **vendas, lucro (MC1–MC3), repasses (settlements) e repricer** da sua operação. Este repositório empacota o acesso a esses dados como um **plugin** (MCP + skills) instalável em agentes de código.
+Radar Scout é uma ferramenta para vendedores da Amazon e do Mercado Livre acompanharem e operarem **vendas, lucro (MC1–MC3), estoque, repasses (settlements), preço (Repricer), anúncios e Amazon Ads**. Este repositório empacota o acesso a esses dados como um **plugin** (MCP + skills) instalável em agentes de código.
 
 ## O MCP `radarscout`
 
 - Servidor MCP **remoto**: Streamable HTTP + OAuth 2.1 em `https://mcp.radarscout.com.br/mcp`.
 - **Seller-scoped** — cada usuário enxerga apenas os próprios dados. Auth via OAuth (no Claude Code: 401 → `/mcp`).
-- **Leitura + ação:** a maioria das tools é read-only; as tools de Amazon Ads, do Repricer e de criação de oferta **escrevem na conta do vendedor** (ver *Tools de ação*). O acesso a cada domínio depende do **entitlement** do plano (`radar` / `analytics` / `repricer` / `performance`) — `whoami` devolve o resumo.
+- **58 tools:** 32 de leitura e 26 de ação. As de Amazon Ads, do Repricer e de cadastro/edição de anúncio **escrevem na conta do vendedor** (ver *Tools de ação*).
+- **Marketplaces:** vendas, pedidos, lucro, ofertas, estoque (saúde, lista de compra, histórico), Repricer (leitura e ação) e `check_listing` atendem **Amazon e Mercado Livre**. Só Amazon: repasses, tráfego por item, saúde da conta, `list_listing_problems`, cadastro/edição de anúncio e Ads. O acesso a cada domínio depende do **entitlement** do plano (`radar` / `analytics` / `repricer` / `performance`) — `whoami` devolve o resumo.
 - **Modo preview:** as tools de **leitura** de Analytics e Performance respondem também em preview (sem plano ativo do app), com um aviso separado do dado: é o histórico que já está na plataforma, não atualizado. Escrita em Ads sempre exige plano ativo de Performance; Radar e Repricer não têm preview. Período de teste conta como ativo.
 - Nome lógico do server: `radarscout`. O nome qualificado da tool **muda por harness**; refira as tools pela **capacidade** + server lógico `radarscout`, nunca cole o namespace completo (`mcp__plugin_...`).
 
@@ -18,15 +19,16 @@ Radar Scout é uma ferramenta para vendedores Amazon acompanharem **vendas, lucr
 
 - **Identidade:** `whoami` — contas de seller do usuário (`seller_account_id`) + entitlements.
 - **Conexão:** `connect_amazon_sp_api` — gera o link de consentimento da Amazon para vincular uma nova `SellerAccount` (não conclui a conexão sozinho).
-- **Produtos (catálogo / oportunidades):** `search_products`, `get_product_details`, `list_tracked_products`.
+- **Produtos (catálogo / oportunidades):** `search_products`, `get_product_details` (por ASIN; ou pelo link de um produto de catálogo do Mercado Livre, com fotos, ficha técnica e variações), `list_tracked_products`.
 - **Ofertas do seller (SellerListing):** `list_seller_offers`, `get_seller_offer` — estoque, FBA/FBM/DBA, Buy Box, reposição (velocidade, dias de cobertura, status, compra sugerida já descontado o que está a caminho do FBA). Nunca conflatar com catálogo.
-- **Estoque e reposição** (entitlement `analytics`): `get_inventory_health` (zerados, críticos, em atenção, parados, totais disponível e a caminho), `build_replenishment_plan` (lista de compra do mais urgente ao menos, com total de unidades).
+- **Estoque e reposição** (entitlement `analytics`): `get_inventory_health` (zerados, críticos, em atenção, parados, totais disponível e a caminho), `build_replenishment_plan` (lista de compra do mais urgente ao menos, com total de unidades), `list_stock_history` (por SKU e por dia: disponível, ativo, logística, na Amazon FBA a caminho/reservado/indisponível, e o ranking por categoria; `stock: null`/`ranks: null` = sem registro, **nunca zero**; começa em `data_since`; 30 dias e 10 SKUs por página por padrão).
 - **Tráfego por item** (entitlement `analytics`, só Amazon): `get_sales_traffic_by_item` — sessões, visualizações, conversão e Buy Box por ASIN. O histórico por item começa quando a leitura entrou no ar (`data_since`).
 - **Saúde da conta** (entitlement `radar`, só Amazon): `get_account_health` — situação da conta, nota de saúde, pedidos com defeito, cancelamento pelo vendedor (meta 2,5%), atrasos, rastreio, violações de política. Responde da última leitura salva com menos de 1 dia; se não, lê a Amazon na hora (até ~40 s); `stale` = leitura antiga enquanto a Amazon gera a nova.
-- **Diagnóstico de anúncio** (entitlement `radar`, só Amazon, ao vivo): `check_listing` (um anúncio: pode ser comprado e por quê não, aparece na busca, `problems` × `suggestions`, logística, estoque, conteúdo da página) e `list_listing_problems` (anúncios da conta com aviso). É a visão da Amazon — não confundir com as ofertas (números do Radar).
-- **Vendas:** `get_sales_overview`, `list_top_products`.
-- **Pedidos:** `list_orders` — pedidos Amazon pedido a pedido (ou item a item com `granularity:"item"`), com valor decomposto (itens, frete, desconto, imposto) para conferir contra ERP. `items_total` **não** inclui frete; `status_group` padrão `all` **inclui cancelados**; `total_orders` conta pedidos e não é comparável ao `orders` de `get_sales_overview` (itens de pedido). Sem dado pessoal do comprador.
-- **Lucro:** `get_profit_waterfall`.
+- **Diagnóstico de anúncio** (entitlement `radar`, ao vivo): `check_listing` (Amazon e Mercado Livre; um anúncio: pode ser comprado e por quê não, aparece na busca, `problems` × `suggestions`, logística, estoque, conteúdo da página; na Amazon `amazon.aplus` com o conteúdo A+, visível só ao dono da marca; no ML `meli` com ficha técnica, EAN, medidas, fotos e variações) e `list_listing_problems` (só Amazon; anúncios da conta com aviso). É a visão do marketplace — não confundir com as ofertas (números do Radar).
+- **Requisitos de cadastro** (entitlement `radar`, só Amazon): `get_listing_requirements` — tipo de produto (por `similar_asin` ou `search`; `choose_product_type` lista candidatos), campos obrigatórios em português (`required`, `missing`, `filled_by_radar`), `variation_themes` e `notes` (EAN/isenção). Chame de novo com `attributes` até `missing` ficar vazio. Não cria nada.
+- **Vendas:** `get_sales_overview` (inclui unidades devolvidas e `refund_rate_pct`; MC3 igual ao da cascata), `list_top_products`.
+- **Pedidos:** `list_orders` — pedidos Amazon pedido a pedido (ou item a item com `granularity:"item"`), com valor decomposto (itens, frete, desconto, imposto) para conferir contra ERP. `items_total` **não** inclui frete; `status_group` padrão `all` **inclui cancelados**; `total_orders` conta pedidos e não é comparável ao `orders` de `get_sales_overview` (itens de pedido). Cada pedido/item traz `fees` (negativa) e `fee_origin` (`estimated` | `charged` | `cancelled` | `null`). Sem dado pessoal do comprador.
+- **Lucro:** `get_profit_waterfall` — tarifas por tipo em `fee_breakdown` (cobradas) e `fees_estimated_breakdown` (estimadas); `fees_provisional` + `fee_coverage_pct` quando parte ainda é estimada (MC2/MC3 pode mudar); reembolso de estoque fora do MC2/MC3, em `reimbursements`.
 - **Repasses:** `get_settlement_summary`.
 - **Repricer:** `get_repricer_summary`, `list_repricer_activity`, `explain_price_change`.
 - **Ads** (entitlement `performance`): `get_ads_overview`, `list_ads_daily_performance`, `list_ad_campaigns`, `list_search_terms`, `list_ad_bids` — performance (investimento, vendas de anúncios, ACoS/ROAS) no total da conta, dia a dia (até 400 dias; dia sem veiculação não tem linha), por campanha (com estado atual, orçamento e **portfólio**; filtro `portfolio_id` também no overview), por termo de busca e o lance atual de cada palavra-chave/alvo (`bid_source` indica se é próprio ou herdado do grupo; com `period_start`/`period_end` traz também o desempenho de cada item).
@@ -36,17 +38,21 @@ Radar Scout é uma ferramenta para vendedores Amazon acompanharem **vendas, lucr
 
 ### Tools de ação (escrevem na conta do vendedor)
 
-Repricer, entitlement `repricer` (plano ativo; só contas Amazon na v1):
+Repricer, entitlement `repricer` (plano ativo; contas Amazon e Mercado Livre; anúncio por `offer_id`, `sku`, `asin` ou código `MLB…` — SKU ambíguo devolve as opções):
 
-- **Custo e margem:** `update_product_cost_and_margin` — grava custo e/ou margem mínima, recalcula o preço mínimo que protege a margem e envia mínimo/máximo à Amazon. Custo vindo do ERP é recusado.
-- **Regra:** `set_repricer_rule` — liga/desliga o Repricer no anúncio e escolhe a automação (`available_automations`); `armed`/`missing` dizem se o Repricer vai mexer no preço.
-- **Preço:** `update_price` — mesmo caminho do Publicar do painel. Só com o Repricer ligado; recusa sem mínimo/máximo e abaixo do piso de margem; com o Repricer ligado a automação pode reajustar depois.
+- **Custo e margem:** `update_product_cost_and_margin` — grava custo e/ou margem mínima e recalcula o preço mínimo que protege a margem (na Amazon, envia o novo mínimo). Custo vindo do ERP é recusado.
+- **Regra:** `set_repricer_rule` — liga/desliga o Repricer no anúncio e escolhe a automação (`available_automations`; `automation_id: null` tira); `armed`/`missing` dizem se o Repricer vai mexer no preço. No ML, recusa ligar quando a automação de preços do próprio ML controla o anúncio.
+- **Preço:** `update_price` — mesmo caminho do Publicar do painel. Só com o Repricer ligado; recusa sem mínimo/máximo e abaixo do piso de margem; no ML, recusa preço logo acima de R$ 79 que não cobre o frete grátis. Com o Repricer ligado a automação pode reajustar depois.
+- **Em lote:** `update_price_bounds` — até 500 anúncios em `offers[]`, cada um só com o que muda (`price`, `min_price`, `max_price`, `pricing_mode` `pmi`|`manual`). Com PMI vale o maior entre calculado e informado (`effective_min_price`); na Amazon, faixa que deixa o preço atual de fora é recusada; travar = preço, mínimo e máximo iguais. Simulação devolve `change`/`unchanged`/`refused`/`not_found` por item; com `execute:true` grava em segundo plano (`import_id`; resultado em Atualização em massa e Atividades).
 
 Seguem o contrato abaixo (simulação por padrão; `execute:true` só após confirmação daquele valor) e toda resposta traz `undo` com a chamada que volta ao valor anterior.
 
-Ofertas, entitlement `radar` (plano ativo; só contas Amazon):
+Cadastro e anúncio, entitlement `radar` (plano ativo; só contas Amazon):
 
 - **Criar oferta em produto existente:** `create_offer` — SKU novo num ASIN do catálogo, com preço, FBA ou envio próprio. No envio próprio a oferta nasce **sempre com estoque 0**: a quantidade vem do sistema de gestão (ERP) do vendedor — o Radar não escreve estoque. A simulação confere SKU livre, se a conta pode vender o produto (ou precisa de aprovação), o preço contra a margem (custo + tarifas da Amazon) e a validação da própria Amazon, sem criar nada. Sem custo, criar exige `confirm_without_cost:true`. No FBA a Amazon pede duas declarações do vendedor (baterias; produtos perigosos) — **pergunte, nunca suponha**. A oferta aparece no Radar na sincronização diária e entra no Repricer desligada. Não há `undo` automático: desfazer é encerrar a oferta no Seller Central.
+- **Anúncio novo:** `create_listing` — produto que **não existe** no catálogo (marca própria). Antes, `get_listing_requirements`; nunca invente marca, EAN ou declaração. Família de variações: `variation_theme` + `variants` (SKU, valor do tema, EAN/fotos/preço próprios); `sku` vira o pai (não vendável), enviado primeiro; `family.items` traz o estado de cada item. Envio próprio nasce com estoque 0. Produto que já existe → `create_offer`.
+- **Editar anúncio:** `update_listing` — título, tópicos, descrição, imagens, ficha técnica, medidas; só os campos pedidos mudam; simulação mostra o de → para e a validação da Amazon. `whole_family:true` aplica ao pai e a todas as variações; `variants` muda só uma. Preço não muda aqui (`update_price`), nem estoque/logística.
+- Recusa da Amazon: mensagem e código **como ela escreveu**; `explanations` traz a nossa explicação ao lado.
 
 Amazon Ads, entitlement `performance` (plano ativo — preview não basta):
 
@@ -71,18 +77,20 @@ Contrato invariável dessas tools:
 
 ## Skills
 
-13 skills do vendedor em `skills/`, cada uma orquestrando os tools `radarscout` e entregando output interpretado em pt-BR:
+15 skills do vendedor em `skills/`, cada uma orquestrando os tools `radarscout` e entregando output interpretado em pt-BR:
 
 - `inicio` — conecta (inclusive gerando o link da Amazon) e resolve o `seller_account_id`.
-- `vendas` — panorama de vendas (GMV, ticket, MC3, campeões) e conferência pedido a pedido.
+- `vendas` — panorama de vendas (GMV, ticket, devoluções, MC3, campeões), conferência pedido a pedido com tarifa e tráfego por item.
 - `lucro` — cascata financeira (MC1–MC3, CMV, tarifas, anúncios).
 - `repricer` — saúde do repricer e auditoria de mudança de preço.
+- `acoes-repricer` — preço, mínimo/máximo em lote, custo, margem e regra do anúncio, com prévia e confirmação (Amazon e ML).
 - `ads` — performance de Amazon Ads (ACoS/ROAS, evolução diária, campanhas, portfólios, termos, lances) e premissas de leitura.
 - `acoes-ads` — execução em Ads (pausar, orçamento, lances, negativação, criar campanha/grupo/portfólio, incluir keywords/alvos/produtos, arquivar) e fila de propostas da automação.
 - `repasses` — próximo repasse e conciliação com vendas.
 - `produtos` — busca de catálogo e watchlist de Buy Box.
-- `ofertas` — SKUs do seller: estoque, FBA/FBM, Buy Box e reposição.
-- `anuncios` — diagnóstico e qualidade do anúncio pela visão da Amazon: pode ser comprado, aparece na busca, problemas × sugestões, conteúdo da página.
+- `ofertas` — SKUs do seller: estoque, logística, Buy Box, reposição, saúde do estoque, lista de compra e histórico diário de estoque e ranking.
+- `anuncios` — diagnóstico e qualidade do anúncio pela visão do marketplace (pode ser comprado, aparece na busca, problemas × sugestões, conteúdo da página, A+) e edição com prévia (`update_listing`).
+- `cadastro` — oferta em produto existente, anúncio novo (com variações) e ML → Amazon sem redigitar.
 - `calculadora` — simulação de tarifas/lucro/ROI e estimativa de vendas por BSR.
 - `relatorio` — briefing diário/semanal narrativo.
 - `glossario` — explica conceitos (sem acessar dados do seller).

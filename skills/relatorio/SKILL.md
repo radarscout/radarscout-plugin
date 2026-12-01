@@ -21,7 +21,9 @@ Reúna as peças (reaproveitando o mesmo `seller_account_id` e janela), na ordem
 3. **Lucro:** tool de cascata (`get_profit_waterfall`) — MC3 e a maior deducão; ressalva de cobertura de CMV se parcial/ausente.
 4. **Repricer:** tool de resumo (`get_repricer_summary`) — Buy Box win rate + aumentos/reduções; sinalize erros ou tudo em safe mode.
 5. **Repasse:** tool de resumo de repasses (`get_settlement_summary`) — próximo depósito (quando/quanto).
-6. **Anúncios** (só se `performance` estiver liberado no `whoami`): `get_ads_overview` — investimento, vendas de anúncios e ACoS/ROAS, com a ressalva dos ~3 dias recentes imaturos. Se algo mudou no período, `list_ads_daily_performance` mostra em que dia.
+6. **Estoque** (com `analytics`): `get_inventory_health` — zerados e críticos. Uma linha basta; detalhe só se houver ruptura.
+7. **Saúde da conta** (Amazon): `get_account_health` — só entra no texto se houver alerta (defeito de pedido, cancelamento acima da meta, violação).
+8. **Anúncios** (só se `performance` estiver liberado no `whoami`): `get_ads_overview` — investimento, vendas de anúncios e ACoS/ROAS, com a ressalva dos ~3 dias recentes imaturos. Se algo mudou no período, `list_ads_daily_performance` mostra em que dia.
 
 Se alguma tool falhar ou vier vazia, siga com as demais e diga o que faltou — não trave o relatório inteiro.
 
@@ -30,7 +32,7 @@ Se alguma tool falhar ou vier vazia, siga com as demais e diga o que faltou — 
 Um briefing narrativo curto, em pt-BR, com esta espinha:
 - **Manchete** do período (vendeu/lucrou mais ou menos, em uma frase).
 - **Vendas & lucro** com os números-chave.
-- **Destaques** (campeões) e **alertas** (margem negativa, CMV faltando, repricer com erro/safe mode).
+- **Destaques** (campeões) e **alertas** (margem negativa, CMV faltando, repricer com erro/safe mode, produto zerado vendendo, alerta da Amazon na saúde da conta).
 - **Dinheiro a caminho** (próximo repasse).
 - Fecho com 1–2 ações sugeridas, quando houver sinal claro.
 

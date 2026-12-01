@@ -18,7 +18,7 @@ Cobre três coisas distintas — não as confunda:
 
 ### Encontrar / detalhar um produto do catálogo
 1. **Buscar:** tool de busca de catálogo (`search_products`) do `radarscout` — por lista de `asins`/`eans` (busca exata) ou por filtros (`brand`, `category_ids`, `price_min/max`, `reviews_min/max`, `rating_min/max`). Retorna linhas compactas (ASIN, título, preço, marca, sinais). Pagina por cursor.
-2. **Detalhar:** tool de detalhe (`get_product_details`) por `asin` — metadados de marketplace, estatísticas D90, **tarifas FBA** e estimativas de unidades/receita.
+2. **Detalhar:** tool de detalhe (`get_product_details`) por `asin` — metadados de marketplace, estatísticas D90, **tarifas FBA** e estimativas de unidades/receita. Também aceita o **link de um produto de catálogo do Mercado Livre**: devolve fotos, ficha técnica e variações, para usar de modelo num cadastro na Amazon (skill `cadastro`).
 
 ### Revisar a watchlist de Buy Box
 3. Tool de produtos rastreados (`list_tracked_products`) do `radarscout` — lista a watchlist com **preço atual**, **variação recente** de preço e a flag de notificação. Use `response_format=detailed` para o histórico recente. Pagina por cursor.

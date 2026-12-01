@@ -1,6 +1,6 @@
 ---
 name: repricer
-description: "Avalia a saúde do Repricer de uma conta de seller — taxa de vitória na Buy Box, aumentos vs reduções de preço, atividade recente e modo seguro — e explica por que o preço de um SKU mudou ou está travado no preço mínimo. Use quando o usuário perguntar se o repricer está funcionando, por que um preço caiu/subiu, por que um SKU não baixa do mínimo, ou quiser revisar a reprecificação."
+description: "Avalia a saúde do Repricer de uma conta de seller — taxa de vitória na Buy Box, aumentos vs reduções de preço, atividade recente e modo seguro — e explica por que o preço de um SKU mudou ou está travado no preço mínimo. Vale para Amazon e Mercado Livre. Use quando o usuário perguntar se o repricer está funcionando, por que um preço caiu/subiu, por que um SKU não baixa do mínimo, ou quiser revisar a reprecificação. Para mudar preço, mínimo, máximo, custo ou a regra, use a skill acoes-repricer."
 ---
 
 # Diagnóstico do Repricer
@@ -9,7 +9,7 @@ Responde duas perguntas: **"o repricer está indo bem?"** (saúde agregada) e **
 
 ## Conta e período
 
-- **Conta:** exige `seller_account_id` (via `whoami` do `radarscout`).
+- **Conta:** exige `seller_account_id` (via `whoami` do `radarscout`) e o app **Repricer** ativo. Contas **Amazon** e **Mercado Livre**.
 - **Período:** ISO `YYYY-MM-DD`, America/Sao_Paulo, **fim exclusivo**. Sem período, use os **últimos 7 dias** (repricing é de movimento rápido) e diga a janela.
 
 ## Passo a passo
@@ -33,10 +33,11 @@ Responde duas perguntas: **"o repricer está indo bem?"** (saúde agregada) e **
 
 > **Usuário:** "Por que o preço do SKU ABC-123 não para de cair?"
 > **Skill:** chama `explain_price_change` (sku=ABC-123).
-> **Resposta:** "Nas últimas decisões, o repricer aplicou `price_below` para ganhar a Buy Box, indo de R$ 59 → R$ 41. Agora está **travado no Preço Mínimo (PMI R$ 41)** — não desce mais porque o PMI é calculado pelo seu custo. Para baixar, reduza o custo ou ajuste o PMI."
+> **Resposta:** "Nas últimas decisões, o repricer aplicou `price_below` para ganhar a Buy Box, indo de R$ 59 → R$ 41. Agora está **travado no Preço Mínimo (PMI R$ 41)** — não desce mais porque o PMI é calculado pelo seu custo. Para baixar, reduza o custo ou ajuste o PMI." (Se o vendedor quiser fazer isso agora: skill `acoes-repricer`.)
 
 ## Cuidados
 
+- Esta skill **só lê**. Para agir (mudar preço, travar a faixa, corrigir custo ou margem, ligar/desligar, trocar automação), passe para a skill `acoes-repricer`.
 - Distinga **safe mode** (simulação) de preço realmente publicado — não diga que "mudou o preço" se foi simulação.
 - "Travado no mínimo" não é bug: é proteção de margem. Explique qual limite vincula.
 - **Repricer sem ofertas/atividade** (`total_offers` 0 e 0 mudanças de preço no período): diga que não houve repricing — pode estar inativo ou sem ofertas elegíveis. A atividade ainda pode trazer eventos de **config** (ligar/desligar, safe mode); use-os para explicar o estado.
