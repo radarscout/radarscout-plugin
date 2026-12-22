@@ -24,8 +24,11 @@ Não pedem `seller_account_id`.
 | `fulfillment` | `fba` (padrão), `fbm` (você envia — informe `shipping_cost`) ou `dba` (informe `dba_region`). |
 | `tax_rate_pct` | Impostos sobre o preço (ex.: `12` = 12%). |
 | `estimated_sales` | Projeta o lucro total para um volume. |
+| `program` | Programa da Amazon na logística FBA: `experimente-fba-3` (até 31/01/2027, R$ 6 a partir de R$ 79) ou `experimente-fba-4` (a partir de 01/02/2027, metade da tarifa a partir de R$ 79). A resposta traz também `fulfillment_fee_without_program`. |
 
 Retorna tarifa de venda, logística, armazenagem, imposto, custo total, **lucro líquido, margem (%) e ROI (%)**.
+
+**Programa da Amazon.** Só aplique `program` se o vendedor disser que participa do Experimente o FBA — o benefício depende de cumprir as metas do mês (skill `ofertas`). Mostre a tarifa com e sem o programa. Para precificar a reposição que vai vender em fevereiro, use `experimente-fba-4`.
 
 **Pergunte antes de assumir.** Custo, categoria e peso mudam o resultado por completo. Se o usuário não deu, pergunte — ou calcule assumindo e **diga em voz alta o que assumiu**.
 

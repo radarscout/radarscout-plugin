@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "radarscout",
   "displayName": "Radar Scout",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Converse com sua operação na Amazon e no Mercado Livre — vendas, lucro, estoque, repasses, preço e Amazon Ads — e execute com prévia e confirmação: lances e campanhas, preço e Repricer, cadastro e edição de anúncios.",
   "author": {
     "name": "Radar Scout",

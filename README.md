@@ -42,7 +42,7 @@ Funciona no **Claude**, no **ChatGPT** e em qualquer agente de código (Claude C
 > *"Esse produto ficou sem estoque? A venda caiu por estoque ou por posição?"*
 > *"Quanto a Amazon vai me repassar e quando?"*
 
-GMV, ticket, devoluções, cascata de lucro (MC1 → MC2 → MC3) com tarifas abertas por tipo, pedido a pedido para bater com o ERP, saúde do estoque, lista de compra, histórico diário de estoque e ranking, sessões e conversão por produto, repasses.
+GMV, ticket, devoluções, cascata de lucro (MC1 → MC2 → MC3) com tarifas abertas por tipo, pedido a pedido para bater com o ERP, saúde do estoque, plano de reposição (com a cobertura do Experimente o FBA), histórico diário de estoque e ranking, sessões e conversão por produto, repasses.
 
 </td>
 </tr>
@@ -189,7 +189,7 @@ As skills ensinam o agente a usar os comandos como um analista faria: em que ord
 | `radarscout:vendas` | GMV, ticket, devoluções, campeões, pedido a pedido e tráfego por produto |
 | `radarscout:lucro` | Cascata MC1 → MC3, tarifas por tipo, CMV e tarifa ainda estimada |
 | `radarscout:repasses` | Quando e quanto vai cair na conta |
-| `radarscout:ofertas` | Seus SKUs: estoque, Buy Box, reposição, lista de compra e histórico diário |
+| `radarscout:ofertas` | Seus SKUs: estoque, Buy Box, plano de reposição, cobertura do Experimente o FBA e histórico diário |
 | `radarscout:repricer` | Saúde do Repricer e "por que o preço mudou" |
 | `radarscout:acoes-repricer` | Preço, mínimo/máximo em lote, custo, margem e regra — com prévia |
 | `radarscout:ads` | Performance de Amazon Ads: conta, portfólio, campanha, termo e lance |
@@ -242,7 +242,7 @@ Você não precisa decorar nada: pergunte em português e o agente escolhe. A de
 | | Amazon | Mercado Livre |
 | --- | :---: | :---: |
 | Vendas, pedidos e lucro (MC1–MC3) | ✓ | ✓ |
-| Ofertas, estoque, lista de compra e histórico | ✓ | ✓ |
+| Ofertas, estoque, plano de reposição e histórico | ✓ | ✓ |
 | Repricer — leitura e ações | ✓ | ✓ |
 | Leitura do anúncio | ✓ | ✓ |
 | Repasses, tráfego por produto, saúde da conta | ✓ | — |
